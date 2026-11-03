@@ -2,6 +2,7 @@
 
 A lightweight Windows auto-clicker built with Tauri v2, Rust, and React.
 
+[![Website](https://img.shields.io/badge/site-akiromusic.github.io-6D82FF)](https://akiromusic.github.io/AkiClick/)
 [![Release](https://img.shields.io/github/v/release/AkiroMusic/AkiClick)](https://github.com/AkiroMusic/AkiClick/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Built with Tauri v2](https://img.shields.io/badge/built%20with-Tauri%20v2-24C8D8?logo=tauri&logoColor=black)](https://v2.tauri.app/)
