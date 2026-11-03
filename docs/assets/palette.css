@@ -1,0 +1,15 @@
+/* Per-site palette overrides (extracted from app source) */
+:root {
+  --bg-base: #12141A;
+  --surface-1: #171A23;
+  --surface-2: #1F2430;
+  --surface-contrast: #0C0D12;
+  --border: #2E3342;
+  --text-primary: #F0EEE7;
+  --accent: #E8A33D;
+  --accent-hover: #F0B65C;
+  --accent-secondary: #F2C28F;
+  --grad-a: #B87A2A;
+  --grad-b: #E8A33D;
+  --grad-c: #F2C28F;
+}

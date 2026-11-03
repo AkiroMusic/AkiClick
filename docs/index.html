@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-pack="aurora">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AkiClick — Lightweight Windows auto-clicker</title>
+<meta name="description" content="A lightweight Windows auto-clicker built with Tauri v2, Rust, and React — set the interval, arm the hotkeys, and let it click.">
+<meta property="og:title" content="AkiClick — Lightweight Windows auto-clicker">
+<meta property="og:description" content="A lightweight Windows auto-clicker built with Tauri v2, Rust, and React — set the interval, arm the hotkeys, and let it click.">
+<meta property="og:url" content="https://akiromusic.github.io/AkiClick/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/palette.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="aurora-bg"></div>
+<div class="aurora-sweep"></div>
+<div class="star-field"></div>
+<div class="noise-overlay"></div>
+
+<header class="site-nav material-frosted">
+  <a class="brand" href="#"><span class="star"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0z"/></svg></span>AkiClick</a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#details">Details</a>
+    <a href="https://github.com/AkiroMusic/AkiClick" class="nav-keep">GitHub ↗</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-card panel-contrast material-film flow-nebula spring-in">
+      <div class="eyebrow"><span class="star"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0z"/></svg></span>Desktop App · Tauri v2 + Rust</div>
+      <h1>Aki<span class="grad-text">Click</span></h1>
+      <p class="tagline">A lightweight Windows auto-clicker built with Tauri v2, Rust, and React — set the interval, arm the hotkeys, and let it click.</p>
+      <div class="badge-row"><span class="badge">License <b>MIT</b></span><span class="badge">Platform <b>Windows</b></span><span class="badge">Tech <b>Tauri v2 · Rust · React 18</b></span><span class="badge">Engine <b>enigo (SendInput)</b></span></div>
+      <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/AkiroMusic/AkiClick/releases/latest">Download latest</a>
+          <a class="btn btn-ghost" href="https://github.com/AkiroMusic/AkiClick">Source code</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="block-head">
+      <div class="eyebrow"><span class="star"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0z"/></svg></span>Features</div>
+      <h2>What it does</h2>
+      <p class="sub">AkiClick automates left click, right click, and double click on Windows, with intervals from 1 ms to 60,000 ms, an optional click count (0 = infinite), and global hotkeys (F9 start / F10 stop / F11 exit by default). All settings live in a single INI file — standard under %APPDATA% or fully portable next to the executable. The React 18 and TypeScript frontend runs on a Rust / Tauri v2 backend with an enigo (SendInput) click engine.</p>
+    </div>
+    <div class="feature-grid">
+          <article class="feature-card material-liquid double-bezel spring-in wide" style="animation-delay:80ms"><div class="f-icon">🖱️</div><h3>Three click modes</h3><p>Left click, right click, and double click — one double-click per interval.</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:140ms"><div class="f-icon">⏱️</div><h3>Customizable interval</h3><p>1 ms to 60,000 ms, with an optional click count or infinite running (0 = ∞). Effective precision is limited by the Windows timer granularity, roughly 15 ms.</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:200ms"><div class="f-icon">⌨️</div><h3>Global hotkeys</h3><p>F9 to start, F10 to stop, F11 to exit — customizable, taking effect immediately after saving with no restart needed.</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:260ms"><div class="f-icon">🎧</div><h3>Listening gate</h3><p>Hotkeys are only active while listening is enabled; turning listening off also stops an in-progress session, and settings lock to avoid mid-session changes.</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:320ms"><div class="f-icon">🗂️</div><h3>Portable mode</h3><p>Place shubiao.ini next to the executable and all settings — including theme and language — live in the INI. Uses the same config format as 鼠标连点器 (REF compatible).</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:380ms"><div class="f-icon">🌗</div><h3>Tray, themes &amp; languages</h3><p>System tray menu (Show / Enable Listening / Quit), always-on-top window, dark/light themes, and English or Chinese interface.</p></article>
+    </div>
+  </section>
+
+  
+
+  <section class="block" id="details">
+    <div class="block-head">
+      <div class="eyebrow"><span class="star"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0z"/></svg></span>Details</div>
+      <h2>Configuration</h2>
+    </div>
+    <div class="detail-card material-liquid double-bezel"><table class="detail-table"><thead><tr><th>Option</th><th>Description</th><th>Default</th></tr></thead><tbody><tr><td>mode</td><td>Click mode (0=Left, 1=Right, 2=Double)</td><td>0</td></tr><tr><td>freq</td><td>Click interval in milliseconds (1–60000)</td><td>700</td></tr><tr><td>clicktimes</td><td>Number of clicks (0 = infinite, max 999999)</td><td>100</td></tr><tr><td>clickstate</td><td>Unused; kept for 鼠标连点器 compatibility</td><td>1</td></tr><tr><td>showstate</td><td>Unused; kept for 鼠标连点器 compatibility</td><td>0</td></tr><tr><td>left</td><td>Start hotkey VK code</td><td>120 (F9)</td></tr><tr><td>right</td><td>Stop hotkey VK code</td><td>121 (F10)</td></tr><tr><td>stop</td><td>Exit hotkey VK code</td><td>122 (F11)</td></tr><tr><td>theme</td><td>UI theme (dark / light)</td><td>dark</td></tr><tr><td>lang</td><td>UI language (en / zh)</td><td>en</td></tr><tr><td>always_on_top</td><td>Start with window always on top (0/1)</td><td>1</td></tr></tbody></table></div>
+  </section>
+
+  <section class="block" id="quick-start">
+    <div class="block-head">
+      <div class="eyebrow"><span class="star"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0z"/></svg></span>Quick Start</div>
+      <h2>Get started</h2>
+    </div>
+    <div class="qs-grid">
+      <div class="qs-steps material-liquid double-bezel spring-in">
+        <ol><li><b>Download</b> the latest release and run <b>AkiClick.exe</b>.</li><li>Configure <b>click mode</b>, <b>interval</b>, and <b>count</b>, then press <b>Save</b>.</li><li>Press <b>Enable Listening</b> to arm the global hotkeys.</li><li>Press <b>F9</b> to start clicking, <b>F10</b> to stop, and <b>F11</b> to exit.</li></ol>
+      </div>
+      <div class="code-card panel-contrast spring-in" style="animation-delay:80ms">
+        <div class="code-title"><span class="dot"></span>shell — build from source</div>
+        <pre>git clone https://github.com/AkiroMusic/AkiClick.git
+cd AkiClick
+npm install
+npm run tauri build
+
+# installer: src-tauri/target/release/bundle/nsis/AkiClick_1.3.0_x64-setup.exe</pre>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <div class="hairline"></div>
+
+  <section class="block i18n-cn" id="中文" lang="zh-CN">
+    <div class="block-head">
+      <div class="eyebrow"><span class="star"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0z"/></svg></span>桌面应用 · Tauri v2 + Rust</div>
+      <h2>项目简介</h2>
+      <p class="sub">AkiClick 在 Windows 上自动执行左键、右键与双击，间隔可在 1 毫秒到 60,000 毫秒之间设置，支持点击次数（0 = 无限）与全局热键（默认 F9 开始 / F10 停止 / F11 退出）。全部设置保存在单个 INI 文件中——标准模式位于 %APPDATA%，便携模式下放在可执行文件旁即可。前端为 React 18 与 TypeScript，后端为 Rust / Tauri v2，点击引擎采用 enigo（SendInput API）。</p>
+    </div>
+    <div class="feature-grid">
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:80ms"><div class="f-icon">🖱️</div><h3>三种点击模式</h3><p>左键点击、右键点击与双击——每个间隔执行一次双击。</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:140ms"><div class="f-icon">⏱️</div><h3>自定义间隔</h3><p>1 毫秒到 60,000 毫秒，支持设定点击次数或无限运行（0 = ∞）。实际精度受 Windows 系统定时器粒度限制，约 15 毫秒。</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:200ms"><div class="f-icon">⌨️</div><h3>全局热键</h3><p>F9 开始，F10 停止，F11 退出——可自定义，保存后立即生效，无需重启。</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:260ms"><div class="f-icon">🎧</div><h3>监听开关</h3><p>热键仅在启用监听后生效；关闭监听会同时停止正在进行的点击，期间设置会被锁定，避免中途变更。</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:320ms"><div class="f-icon">🗂️</div><h3>便携模式</h3><p>在可执行文件旁放置 shubiao.ini，全部设置（含主题与语言）都保存在 INI 中。使用与鼠标连点器相同的配置格式（REF 兼容）。</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:380ms"><div class="f-icon">🌗</div><h3>托盘、主题与语言</h3><p>系统托盘菜单（显示 / 启用监听 / 退出）、窗口置顶、深色/浅色主题，以及英文或中文界面。</p></article>
+    </div>
+    <div class="block-head" style="margin-top:var(--space-8)">
+      <div class="eyebrow"><span class="star"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0z"/></svg></span>明细</div>
+      <h2>配置选项</h2>
+    </div>
+    <div class="detail-card material-liquid double-bezel"><table class="detail-table"><thead><tr><th>选项</th><th>描述</th><th>默认值</th></tr></thead><tbody><tr><td>mode</td><td>点击模式（0=左键，1=右键，2=双击）</td><td>0</td></tr><tr><td>freq</td><td>点击间隔（毫秒，1–60000）</td><td>700</td></tr><tr><td>clicktimes</td><td>点击次数（0=无限，最大 999999）</td><td>100</td></tr><tr><td>clickstate</td><td>未使用；仅为鼠标连点器兼容保留</td><td>1</td></tr><tr><td>showstate</td><td>未使用；仅为鼠标连点器兼容保留</td><td>0</td></tr><tr><td>left</td><td>开始热键 VK 码</td><td>120 (F9)</td></tr><tr><td>right</td><td>停止热键 VK 码</td><td>121 (F10)</td></tr><tr><td>stop</td><td>退出热键 VK 码</td><td>122 (F11)</td></tr><tr><td>theme</td><td>界面主题（dark / light）</td><td>dark</td></tr><tr><td>lang</td><td>界面语言（en / zh）</td><td>en</td></tr><tr><td>always_on_top</td><td>启动时窗口置顶（0/1）</td><td>1</td></tr></tbody></table></div>
+    <div class="qs-grid" style="margin-top:var(--space-8)">
+      <div class="qs-steps material-liquid double-bezel spring-in">
+        <ol><li><b>下载</b>最新版本并运行 <b>AkiClick.exe</b>。</li><li>配置<b>点击模式</b>、<b>间隔</b>与<b>次数</b>，然后点击<b>保存</b>。</li><li>点击<b>启用监听</b>，激活全局热键。</li><li>按 <b>F9</b> 开始点击，<b>F10</b> 停止，<b>F11</b> 退出。</li></ol>
+      </div>
+      <div class="code-card panel-contrast spring-in" style="animation-delay:80ms">
+        <div class="code-title"><span class="dot"></span>shell — build from source</div>
+        <pre>git clone https://github.com/AkiroMusic/AkiClick.git
+cd AkiClick
+npm install
+npm run tauri build
+
+# installer: src-tauri/target/release/bundle/nsis/AkiClick_1.3.0_x64-setup.exe</pre>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <footer class="site-footer">
+    <div class="footer-row material-liquid">
+      <div>
+        <a class="brand" href="#"><span class="star"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0z"/></svg></span>AkiClick</a>
+        <p class="footer-meta" style="margin-top:var(--space-3);max-width:340px">A lightweight Windows auto-clicker built with Tauri v2, Rust, and React — set the interval, arm the hotkeys, and let it click.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/AkiroMusic/AkiClick">Source code ↗</a>
+        <a href="https://github.com/AkiroMusic/AkiClick/releases/latest">Releases ↗</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://akiromusic.com/">akiromusic.com ↗</a>
+        <a href="https://github.com/AkiroMusic">GitHub Profile ↗</a>
+        <a href="https://akiromusic.github.io/AkiroMusic/">All project sites ↗</a>
+      </div>
+    </div>
+    <p class="footer-meta">© 2026 Akiro · MIT licensed. Built with the Aurora Glass design system.</p>
+  </footer>
+
+</main>
+</body>
+</html>
