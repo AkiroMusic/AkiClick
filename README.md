@@ -2,6 +2,10 @@
 
 A lightweight Windows auto-clicker built with Tauri v2, Rust, and React.
 
+> **Status**: This is the final stable release of AkiClick. The project is no longer actively maintained — issues and pull requests may not be addressed. Downloads and forks remain welcome.
+>
+> **状态**：这是 AkiClick 的最终稳定版本。项目不再积极维护，Issue 与 PR 可能不会处理；欢迎下载与 Fork。
+
 [![Website](https://img.shields.io/badge/site-akiromusic.github.io-6D82FF)](https://akiromusic.github.io/AkiClick/)
 [![Release](https://img.shields.io/github/v/release/AkiroMusic/AkiClick)](https://github.com/AkiroMusic/AkiClick/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -9,6 +13,8 @@ A lightweight Windows auto-clicker built with Tauri v2, Rust, and React.
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows)](https://github.com/AkiroMusic/AkiClick/releases/latest)
 
 ## Features
+
+![AkiClick main window](docs/screenshot.png)
 
 - **Three click modes**: Left click, Right click, Double click (one double-click per interval)
 - **Customizable interval**: 1 ms to 60,000 ms (effective precision is limited by the Windows timer granularity, roughly 15 ms)
@@ -42,7 +48,7 @@ npm install
 npm run tauri build
 ```
 
-The installer will be located at `src-tauri/target/release/bundle/nsis/AkiClick_1.3.0_x64-setup.exe`.
+The installer will be located at `src-tauri/target/release/bundle/nsis/AkiClick_<version>_x64-setup.exe`.
 
 ## Usage
 
@@ -51,7 +57,7 @@ The installer will be located at `src-tauri/target/release/bundle/nsis/AkiClick_
 3. Press **Enable Listening**
 4. Press **F9** to start clicking
 5. Press **F10** to stop clicking
-6. Press **F11** to exit the application
+6. Press **F11** to exit the application (all hotkeys, exit included, only work while listening is enabled)
 
 Settings are locked while listening is enabled to avoid mid-session changes.
 
@@ -100,6 +106,8 @@ Missing keys and out-of-range values are repaired to defaults on startup.
 
 ## 功能特性
 
+![AkiClick 主界面](docs/screenshot.png)
+
 - **三种点击模式**：左键点击、右键点击、双击（每个间隔执行一次双击）
 - **自定义间隔**：1 毫秒到 60,000 毫秒（实际精度受 Windows 系统定时器粒度限制，约 15 毫秒）
 - **点击次数**：设置点击次数或无限运行（0 = ∞）
@@ -132,7 +140,7 @@ npm install
 npm run tauri build
 ```
 
-安装包位于 `src-tauri/target/release/bundle/nsis/AkiClick_1.3.0_x64-setup.exe`。
+安装包位于 `src-tauri/target/release/bundle/nsis/AkiClick_<version>_x64-setup.exe`。
 
 ## 使用方法
 
@@ -141,7 +149,7 @@ npm run tauri build
 3. 点击**启用监听**
 4. 按 **F9** 开始点击
 5. 按 **F10** 停止点击
-6. 按 **F11** 退出应用
+6. 按 **F11** 退出应用（所有热键，含退出，仅在启用监听后生效）
 
 启用监听期间设置会被锁定，避免点击过程中途变更。
 

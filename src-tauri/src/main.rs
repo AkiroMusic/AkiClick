@@ -14,6 +14,7 @@ use tauri::{Manager, RunEvent};
 pub struct AppState {
     pub click_engine: Mutex<Option<clicker::ClickEngine>>,
     pub config: Mutex<Option<Config>>,
+    pub hotkey_errors: Mutex<Vec<String>>,
     pub listening: Mutex<bool>,
     pub tray_menu: Mutex<Option<tray::TrayMenu>>,
 }
@@ -29,6 +30,7 @@ fn main() {
         .manage(AppState {
             click_engine: Mutex::new(None),
             config: Mutex::new(None),
+            hotkey_errors: Mutex::new(Vec::new()),
             listening: Mutex::new(false),
             tray_menu: Mutex::new(None),
         })
@@ -72,6 +74,7 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             commands::get_config,
             commands::save_config,
+            commands::get_hotkey_errors,
             commands::toggle_listening,
             commands::save_preferences,
             commands::get_version,

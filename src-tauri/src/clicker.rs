@@ -79,6 +79,11 @@ impl ClickEngine {
 
                 if !infinite {
                     clicks_done += 1;
+                    // Counted run finished: stop right away instead of sleeping
+                    // a full interval just to fail the loop condition again.
+                    if clicks_done >= count {
+                        break;
+                    }
                 }
 
                 sleep_interruptible(&running, interval);

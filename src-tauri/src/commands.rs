@@ -22,12 +22,24 @@ pub async fn save_config(
     })?;
     *state.config.lock() = Some(config.clone());
 
+    // Emit "config-changed" BEFORE re-registering: the frontend handler for
+    // it clears "hotkeyWarning", so emitting first lets a registration
+    // failure (reported after via "hotkey-error") stay visible instead of
+    // being wiped in the same event tick.
+    app_handle.emit("config-changed", &config).ok();
+
     // Re-register so hotkey changes take effect without a restart. Failures
     // (e.g. key already taken) are reported to the UI via "hotkey-error".
     hotkeys::register_hotkeys(&app_handle, &config);
-
-    app_handle.emit("config-changed", &config).ok();
     Ok(config)
+}
+
+/// Drain hotkey registration errors buffered since startup. Registration
+/// runs in `setup` before the frontend exists, so the UI replays buffered
+/// errors once via this command instead of missing them entirely.
+#[tauri::command]
+pub async fn get_hotkey_errors(state: State<'_, AppState>) -> Result<Vec<String>, String> {
+    Ok(std::mem::take(&mut *state.hotkey_errors.lock()))
 }
 
 /// Shared by the IPC command and the tray menu item.

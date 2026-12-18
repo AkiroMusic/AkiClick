@@ -59,6 +59,11 @@ function App() {
       setAlwaysOnTop(cfg.always_on_top === 1)
     }).catch(console.error)
     invoke<string>('get_version').then((v) => setVersion(v)).catch(console.error)
+    // Registration failures during backend startup are emitted before this
+    // component mounts; replay them into the existing warning banner once.
+    invoke<string[]>('get_hotkey_errors').then((errors) => {
+      if (errors.length > 0) setHotkeyWarning(errors.join('\n'))
+    }).catch(console.error)
 
     return () => {
       if (savedTimer.current !== null) window.clearTimeout(savedTimer.current)
@@ -168,8 +173,8 @@ function App() {
 
   if (!config || !draft) {
     return (
-      <div className="flex h-full w-full items-center justify-center">
-        <div className="w-6 h-6 border-2 border-[var(--acc)] border-t-transparent rounded-full animate-spin" />
+      <div className="loading-screen">
+        <div className="spinner" />
       </div>
     )
   }
@@ -232,6 +237,7 @@ function App() {
                 className={`seg-btn ${draft.mode === mode.value ? 'active' : ''} ${locked ? 'disabled' : ''}`}
                 disabled={locked}
                 title={t.modeTooltip.replace('{mode}', lang === 'en' ? mode.labelEn : mode.labelZh)}
+                aria-pressed={draft.mode === mode.value}
               >
                 {lang === 'en' ? mode.labelEn : mode.labelZh}
               </button>
@@ -365,7 +371,7 @@ function App() {
         </section>
 
         {/* Status */}
-        <div className={getStatusClass()}>
+        <div className={getStatusClass()} role="status">
           <span className={`dot ${listening ? 'on' : ''} ${isClicking ? 'clicking' : ''}`} />
           {getStatusText()}
         </div>

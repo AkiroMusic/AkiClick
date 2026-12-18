@@ -143,7 +143,8 @@ pub fn register_hotkeys(app_handle: &AppHandle, config: &Config) {
         report_invalid_vk(app_handle, lang, "stop", config.stop_vk());
     }
 
-    // Exit hotkey (legacy INI key: `stop`) — gated on listening like the others
+    // Exit hotkey (legacy INI key: `stop`) — gated on listening like the
+    // others, so a stray F11 (the universal fullscreen key) can't kill the app
     if let Some(code) = vk_to_code(config.exit_vk()) {
         let shortcut = Shortcut::new(Some(Modifiers::empty()), code);
         let key_name = shortcut.into_string();
@@ -199,8 +200,17 @@ fn get_or_create_engine(state: &tauri::State<'_, AppState>) -> ClickEngine {
 
 fn report_registration_error(app_handle: &AppHandle, lang: Lang, action: &str, key: &str, err: String) {
     tracing::error!("hotkey registration failed: action={action} key={key} error={err}");
+    // Buffer the message as well: startup registration runs in `setup` before
+    // the frontend mounts its listeners, so those failures never arrive as
+    // events — the UI replays them via the "get_hotkey_errors" command.
+    let message = lang.hotkey_error(action, key);
     app_handle
-        .emit("hotkey-error", serde_json::json!({ "message": lang.hotkey_error(action, key) }))
+        .state::<AppState>()
+        .hotkey_errors
+        .lock()
+        .push(message.clone());
+    app_handle
+        .emit("hotkey-error", serde_json::json!({ "message": message }))
         .ok();
 }
 

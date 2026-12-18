@@ -1,7 +1,3 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 :root {
   --bg: #0E1016;
   --surf: #171A23;
@@ -69,6 +65,28 @@ html, body, #root {
   pointer-events: none;
   opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Loading screen (visible until the backend config arrives) */
+.loading-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--acc);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 .glass-surface {
@@ -268,6 +286,8 @@ html, body, #root {
 .hotkey-hint.error {
   color: var(--err);
   font-style: normal;
+  /* Startup replay may join several registration failures with newlines. */
+  white-space: pre-line;
 }
 
 /* Keyboard focus visibility */
@@ -465,7 +485,8 @@ html, body, #root {
 @media (prefers-reduced-motion: reduce) {
   .dot.on,
   .dot.clicking,
-  .saved-indicator {
+  .saved-indicator,
+  .spinner {
     animation: none;
   }
   .icon-btn,
